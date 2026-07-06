@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="utf-8">
+
+<title>Laporan Booking Bulanan</title>
+
+<style>
+
+body{
+
+    font-family: DejaVu Sans;
+
+    font-size:12px;
+
+    color:#333;
+
+}
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+.header h1{
+
+    margin:0;
+
+    font-size:24px;
+
+    color:#1565C0;
+
+}
+
+.header h3{
+
+    margin:4px 0;
+
+    font-weight:normal;
+
+}
+
+.info{
+
+    margin-bottom:15px;
+
+}
+
+.info table{
+
+    width:100%;
+
+    border:none;
+
+}
+
+.info td{
+
+    border:none;
+
+    padding:2px;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:10px;
+
+}
+
+th{
+
+    background:#1565C0;
+
+    color:white;
+
+    border:1px solid #999;
+
+    padding:8px;
+
+    font-size:12px;
+
+}
+
+td{
+
+    border:1px solid #999;
+
+    padding:7px;
+
+    font-size:11px;
+
+}
+
+.footer{
+
+    margin-top:25px;
+
+    font-size:11px;
+
+}
+
+.summary{
+
+    margin-top:20px;
+
+}
+
+.summary table{
+
+    width:45%;
+
+    border-collapse:collapse;
+
+}
+
+.summary td{
+
+    border:1px solid #999;
+
+    padding:6px;
+
+}
+
+.text-center{
+
+    text-align:center;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>BIO RX CLINIC</h1>
+
+<h3>LAPORAN BOOKING PASIEN</h3>
+
+</div>
+
+<div class="info">
+
+<table>
+
+<tr>
+
+<td width="130"><b>Periode</b></td>
+
+<td>: {{ $month }}/{{ $year }}</td>
+
+</tr>
+
+<tr>
+
+<td><b>Tanggal Cetak</b></td>
+
+<td>: {{ now()->format('d-m-Y H:i') }}</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th width="40">No</th>
+
+<th>Pasien</th>
+
+<th>Dokter</th>
+
+<th width="95">Tanggal</th>
+
+<th width="70">Jam</th>
+
+<th width="90">Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+@forelse($bookings as $booking)
+
+<tr>
+
+<td class="text-center">
+
+{{ $loop->iteration }}
+
+</td>
+
+<td>
+
+{{ $booking->patient_name }}
+
+</td>
+
+<td>
+
+{{ $booking->doctor->name }}
+
+</td>
+
+<td class="text-center">
+
+{{ $booking->booking_date->format('d/m/Y') }}
+
+</td>
+
+<td class="text-center">
+
+{{ substr($booking->booking_time,0,5) }}
+
+</td>
+
+<td class="text-center">
+
+{{ ucfirst($booking->status) }}
+
+</td>
+
+</tr>
+
+@empty
+
+<tr>
+
+<td colspan="6" class="text-center">
+
+Tidak ada data booking.
+
+</td>
+
+</tr>
+
+@endforelse
+
+</tbody>
+
+</table>
+
+<div class="summary">
+
+<table>
+
+<tr>
+
+<td><b>Total Booking</b></td>
+
+<td>{{ $bookings->count() }}</td>
+
+</tr>
+
+<tr>
+
+<td><b>Pending</b></td>
+
+<td>{{ $bookings->where('status','pending')->count() }}</td>
+
+</tr>
+
+<tr>
+
+<td><b>Confirmed</b></td>
+
+<td>{{ $bookings->where('status','confirmed')->count() }}</td>
+
+</tr>
+
+<tr>
+
+<td><b>Completed</b></td>
+
+<td>{{ $bookings->where('status','completed')->count() }}</td>
+
+</tr>
+
+<tr>
+
+<td><b>Cancelled</b></td>
+
+<td>{{ $bookings->where('status','cancelled')->count() }}</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<div class="footer">
+
+<br><br>
+
+Dicetak otomatis oleh Sistem Informasi Bio RX Clinic
+
+</div>
+
+</body>
+
+</html>
